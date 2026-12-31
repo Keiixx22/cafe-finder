@@ -1,7 +1,7 @@
 import Link from "next/link";
-<<<<<<< HEAD
+import { formatDistance } from "@/lib/geo";
 
-export default function CafeCard({ cafe }) {
+export default function CafeCard({ cafe, distance }) {
   return (
     <article className="card">
       <div className="card-img">
@@ -12,38 +12,26 @@ export default function CafeCard({ cafe }) {
         <h3>
           <Link href={`/cafe/${cafe.slug}`}>{cafe.name}</Link>
         </h3>
+        {distance != null && (
+          <p className="desc" style={{ fontWeight: 600, color: "var(--ink)" }}>
+            Jarak: {formatDistance(distance)} (garis lurus)
+          </p>
+        )}
         <div className="pills">
-          <span className="pill">
-            LAT: {cafe.lat.toFixed(4)}
-          </span>
-          <span className="pill">
-            LNG: {cafe.lng.toFixed(4)}
-          </span>
+          {cafe.lat && (
+            <span className="pill">LAT: {Number(cafe.lat).toFixed(4)}</span>
+          )}
+          {cafe.lng && (
+            <span className="pill">LNG: {Number(cafe.lng).toFixed(4)}</span>
+          )}
+          <span className="pill">Status: Belum ada laporan</span>
         </div>
         <div className="card-meta">
           <span>
-            <span className="stars">☕</span> Specialty Cafe
+            <span className="stars">★ {cafe.rating || 4.8}</span> ({cafe.reviews || 120} reviews)
           </span>
-          <span className="mono">ID #{cafe.id}</span>
+          <span className="mono">{cafe.id ? `ID #${cafe.id}` : "Specialty"}</span>
         </div>
-=======
-import { formatDistance } from "@/lib/geo";
-
-export default function CafeCard({ cafe, distance }) {
-  return (
-    <article className="flex flex-col gap-2 rounded-lg border border-line bg-white p-5 transition hover:border-brand">
-      <Link href={`/cafe/${cafe.slug}`} className="font-display text-lg font-semibold hover:text-brand-deep">
-        {cafe.name}
-      </Link>
-      <p className="text-sm text-ink-soft">{cafe.address}</p>
-      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
-        {distance != null && (
-          <span className="rounded-full bg-brand-tint px-2.5 py-1 font-semibold text-brand-deep">
-            {formatDistance(distance)} (garis lurus)
-          </span>
-        )}
-        <span className="rounded-full bg-surface-mid px-2.5 py-1 text-ink-soft">Status keramaian: belum ada laporan</span>
->>>>>>> 6740dc270e29c4df40a5453e9bd9908d2e567f09
       </div>
     </article>
   );

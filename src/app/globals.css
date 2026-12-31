@@ -1,6 +1,31 @@
 @import "tailwindcss";
 
-<<<<<<< HEAD
+/* ========== FIGMA THEME & TOKENS ========== */
+@theme {
+  --color-surface: #fbf9f5;
+  --color-surface-low: #f5f3ef;
+  --color-surface-mid: #efeeea;
+  --color-surface-high: #eae8e4;
+  --color-ink: #1b1c1a;
+  --color-ink-soft: #625d5b;
+  --color-ink-warm: #59413a;
+  --color-line: #dbdad6;
+  --color-brand: #c2410c;
+  --color-brand-deep: #9b2f00;
+  --color-brand-tint: #ffdbd0;
+  --color-amber: #f59e0b;
+  --color-dark: #30312e;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Liberation Mono", ui-monospace, Menlo, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 24px;
+}
+
 /* ========== CUSTOM PROPERTIES ========== */
 :root {
   --bg: #f9f9f9;
@@ -24,7 +49,7 @@
 
 /* ========== BASE RESETS ========== */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body {
   font-family: var(--font-body);
   background: var(--bg);
@@ -208,6 +233,15 @@ footer { background: var(--surface); border-top: 1px solid var(--border); paddin
 .footer-links { display: flex; gap: 20px; font-size: 12px; color: var(--ink-3); }
 .footer-links a:hover { color: var(--ink); }
 
+:focus-visible {
+  outline: 2px solid var(--color-brand, #c2410c);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
 /* ========== RESPONSIVE ========== */
 @media (max-width: 1024px) {
   .wrap { padding: 0 24px; }
@@ -230,45 +264,4 @@ footer { background: var(--surface); border-top: 1px solid var(--border); paddin
   .card.featured { flex-direction: column; }
   .card.featured .card-img { width: 100%; min-height: 220px; }
   .cta { grid-template-columns: 1fr; }
-=======
-/* Design token dari Figma (frame Homepage, Peta Interaktif, 404, Koleksi) */
-@theme {
-  --color-surface: #fbf9f5;
-  --color-surface-low: #f5f3ef;
-  --color-surface-mid: #efeeea;
-  --color-surface-high: #eae8e4;
-  --color-ink: #1b1c1a;
-  --color-ink-soft: #625d5b;
-  --color-ink-warm: #59413a;
-  --color-line: #dbdad6;
-  --color-brand: #c2410c;
-  --color-brand-deep: #9b2f00;
-  --color-brand-tint: #ffdbd0;
-  --color-amber: #f59e0b;
-  --color-dark: #30312e;
-
-  --font-display: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-}
-
-html { scroll-padding-top: 5rem; }
-body {
-  background: var(--color-surface);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-}
-h1, h2, h3, h4 { font-family: var(--font-display); }
-
-:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 2px;
-}
-@media (prefers-reduced-motion: reduce) {
-  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
->>>>>>> 6740dc270e29c4df40a5453e9bd9908d2e567f09
 }
