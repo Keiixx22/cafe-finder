@@ -48,18 +48,21 @@
 }
 
 /* ========== BASE RESETS ========== */
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body {
-  font-family: var(--font-body);
-  background: var(--bg);
-  color: var(--ink);
-  -webkit-font-smoothing: antialiased;
-  line-height: 1.5;
+/* Ditaruh di @layer base agar utility Tailwind (bg-*, text-*, border-*) tetap menang. */
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: 0; }
+  a { color: inherit; text-decoration: none; }
 }
-button, input, select { font: inherit; color: inherit; }
-button { cursor: pointer; background: none; border: 0; }
-a { color: inherit; text-decoration: none; }
 
 /* ========== UTILITIES ========== */
 .wrap { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
@@ -237,6 +240,13 @@ footer { background: var(--surface); border-top: 1px solid var(--border); paddin
   outline: 2px solid var(--color-brand, #c2410c);
   outline-offset: 2px;
 }
+
+/* ========== ADMIN / AUTH HELPERS ========== */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.toast-enter { animation: toast-in 0.22s ease-out; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
