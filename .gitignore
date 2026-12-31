@@ -36,6 +36,15 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local project PostgreSQL cluster (npm run db:start)
+/.pgdata/
+
+# uploaded cafe photos (local storage driver, disajikan lewat route /uploads/...)
+/uploads/*
+!/uploads/cafes/
+/uploads/cafes/*
+!/uploads/cafes/.gitkeep
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
